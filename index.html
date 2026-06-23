@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Fried Story — Gannavaram</title>
+<meta name="description" content="Crispy fried chicken, burgers, waffles & wraps in Gannavaram. Order now, dine in, or grab takeaway. Open daily.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1A1410;
+    --paper:#F7F3EC;
+    --white:#FFFFFF;
+    --chili:#E8542E;
+    --gold:#F4B73F;
+    --bun:#3D2B1F;
+    --bun-light:#54392A;
+    --line: rgba(247,243,236,0.14);
+    --shadow: 0 18px 40px -12px rgba(0,0,0,0.55);
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--ink);
+    color:var(--paper);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important;}
+  }
+
+  a{color:inherit; text-decoration:none;}
+  img{display:block; max-width:100%;}
+  button{font-family:inherit; cursor:pointer; border:none; background:none;}
+
+  :focus-visible{
+    outline:3px solid var(--gold);
+    outline-offset:3px;
+    border-radius:2px;
+  }
+
+  .wrap{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 24px;
+  }
+
+  .display{
+    font-family:'Anton', sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.01em;
+    line-height:0.92;
+  }
+
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:13px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--gold);
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:'';
+    width:8px;height:8px;
+    background:var(--chili);
+    border-radius:50%;
+    box-shadow:0 0 0 4px rgba(232,84,46,0.18);
+  }
+
+  /* ===== NAV ===== */
+  header{
+    position:fixed;
+    top:0; left:0; right:0;
+    z-index:100;
+    background:rgba(26,20,16,0.88);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:16px 24px;
+    max-width:1180px;
+    margin:0 auto;
+  }
+  .logo{
+    font-family:'Archivo Black', sans-serif;
+    font-size:18px;
+    letter-spacing:-0.01em;
+    text-transform:uppercase;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .logo .dot{
+    width:10px;height:10px;
+    background:var(--chili);
+    border-radius:50%;
+  }
+  .navlinks{
+    display:flex;
+    gap:32px;
+    font-size:14px;
+    font-weight:600;
+  }
+  .navlinks a{
+    opacity:0.8;
+    transition:opacity 0.2s;
+    position:relative;
+  }
+  .navlinks a:hover{opacity:1;}
+  .nav-cta{
+    background:var(--chili);
+    color:var(--white);
+    padding:10px 20px;
+    border-radius:999px;
+    font-weight:700;
+    font-size:14px;
+    transition:transform 0.2s, background 0.2s;
+  }
+  .nav-cta:hover{background:var(--gold); color:var(--ink); transform:translateY(-1px);}
+  .menu-toggle{display:none;}
+
+  @media (max-width:760px){
+    .navlinks{display:none;}
+  }
+
+  /* ===== HERO ===== */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    padding-top:90px;
+    overflow:hidden;
+  }
+
+  .sizzle-bg{
+    position:absolute;
+    inset:0;
+    z-index:0;
+    background:
+      radial-gradient(ellipse 80% 50% at 50% 0%, rgba(232,84,46,0.22), transparent 60%),
+      radial-gradient(ellipse 60% 40% at 80% 90%, rgba(244,183,63,0.10), transparent 60%);
+    opacity:0.9;
+  }
+  .grain{
+    position:absolute; inset:0; z-index:1;
+    opacity:0.5;
+    mix-blend-mode:overlay;
+    pointer-events:none;
+  }
+  .grain svg{width:100%;height:100%;}
+
+  .heat-line{
+    position:absolute;
+    bottom:0; left:0; right:0;
+    height:140px;
+    background:linear-gradient(to top, rgba(232,84,46,0.12), transparent);
+    z-index:1;
+    animation:flicker 4s ease-in-out infinite;
+  }
+  @keyframes flicker{
+    0%,100%{opacity:0.7;}
+    50%{opacity:1;}
+  }
+
+  .hero-content{
+    position:relative;
+    z-index:2;
+    max-width:1180px;
+    margin:0 auto;
+    padding:60px 24px 80px;
+    width:100%;
+  }
+
+  .hero h1{
+    font-size:clamp(58px, 11vw, 148px);
+    color:var(--paper);
+  }
+  .hero h1 .accent{
+    color:var(--chili);
+    -webkit-text-stroke:2px var(--gold);
+    -webkit-text-fill-color: var(--chili);
+  }
+
+  .hero-sub{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:space-between;
+    align-items:flex-end;
+    gap:24px;
+    margin-top:28px;
+    border-top:1px solid var(--line);
+    padding-top:28px;
+  }
+  .hero-tagline{
+    font-size:19px;
+    max-width:420px;
+    color:rgba(247,243,236,0.82);
+    line-height:1.5;
+  }
+  .hero-actions{
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+  }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:16px 28px;
+    border-radius:999px;
+    font-weight:700;
+    font-size:15px;
+    transition:transform 0.2s, box-shadow 0.2s;
+  }
+  .btn-primary{
+    background:var(--chili);
+    color:var(--white);
+  }
+  .btn-primary:hover{transform:translateY(-2px); box-shadow:0 12px 24px -8px rgba(232,84,46,0.5);}
+  .btn-ghost{
+    border:1.5px solid rgba(247,243,236,0.3);
+    color:var(--paper);
+  }
+  .btn-ghost:hover{border-color:var(--gold); color:var(--gold); transform:translateY(-2px);}
+
+  .hero-stats{
+    display:flex;
+    gap:40px;
+    margin-top:56px;
+    flex-wrap:wrap;
+  }
+  .stat-num{
+    font-family:'Archivo Black', sans-serif;
+    font-size:36px;
+    color:var(--gold);
+    line-height:1;
+  }
+  .stat-label{
+    font-size:13px;
+    color:rgba(247,243,236,0.6);
+    margin-top:6px;
+    max-width:140px;
+  }
+
+  /* ===== TICKER ===== */
+  .ticker-wrap{
+    background:var(--chili);
+    overflow:hidden;
+    padding:14px 0;
+    position:relative;
+    z-index:3;
+  }
+  .ticker{
+    display:flex;
+    gap:48px;
+    white-space:nowrap;
+    animation:scroll 28s linear infinite;
+    font-family:'JetBrains Mono', monospace;
+    font-weight:700;
+    font-size:14px;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    color:var(--ink);
+  }
+  .ticker span{display:flex; align-items:center; gap:48px;}
+  .ticker span::after{content:'★'; color:var(--ink);}
+  @keyframes scroll{
+    from{transform:translateX(0);}
+    to{transform:translateX(-50%);}
+  }
+
+  /* ===== SECTION BASE ===== */
+  section{
+    padding:120px 0;
+    position:relative;
+  }
+  .section-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    flex-wrap:wrap;
+    gap:24px;
+    margin-bottom:56px;
+  }
+  .section-title{
+    font-size:clamp(40px, 6vw, 72px);
+    margin-top:14px;
+    color:var(--paper);
+  }
+  .section-note{
+    max-width:320px;
+    font-size:15px;
+    color:rgba(247,243,236,0.6);
+    line-height:1.6;
+  }
+
+  /* ===== ABOUT / TORN STRIP ===== */
+  .about{
+    background:var(--paper);
+    color:var(--ink);
+  }
+  .about .eyebrow{color:var(--chili);}
+  .about .eyebrow::before{background:var(--gold);}
+  .about .section-title{color:var(--ink);}
+  .about-grid{
+    display:grid;
+    grid-template-columns:1.1fr 0.9fr;
+    gap:64px;
+    align-items:start;
+  }
+  .about-text p{
+    font-size:18px;
+    line-height:1.7;
+    color:rgba(26,20,16,0.78);
+    margin-bottom:20px;
+  }
+  .about-text p:first-child{
+    font-size:22px;
+    color:var(--ink);
+    font-weight:600;
+  }
+  .receipt{
+    background:var(--white);
+    border:1px solid rgba(26,20,16,0.12);
+    border-radius:4px;
+    padding:32px 28px;
+    font-family:'JetBrains Mono', monospace;
+    box-shadow:var(--shadow);
+    position:relative;
+  }
+  .receipt::before, .receipt::after{
+    content:'';
+    position:absolute;
+    left:0; right:0;
+    height:10px;
+    background:
+      linear-gradient(135deg, var(--paper) 50%, transparent 50%) 0 0/10px 10px repeat-x;
+  }
+  .receipt::before{ top:-10px; }
+  .receipt::after{ bottom:-10px; transform:rotate(180deg); }
+  .receipt-row{
+    display:flex;
+    justify-content:space-between;
+    font-size:13px;
+    padding:8px 0;
+    border-bottom:1px dashed rgba(26,20,16,0.18);
+  }
+  .receipt-row:last-child{border-bottom:none;}
+  .receipt-row span:first-child{color:rgba(26,20,16,0.55);}
+  .receipt-row span:last-child{font-weight:700;}
+  .receipt-title{
+    font-size:13px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--chili);
+    font-weight:700;
+    margin-bottom:14px;
+    padding-bottom:14px;
+    border-bottom:2px solid var(--ink);
+  }
+
+  /* ===== MENU (TICKET STYLE) ===== */
+  .menu-section{background:var(--ink);}
+  .menu-tabs{
+    display:flex;
+    gap:10px;
+    margin-bottom:48px;
+    flex-wrap:wrap;
+  }
+  .tab{
+    padding:10px 20px;
+    border-radius:999px;
+    border:1.5px solid rgba(247,243,236,0.18);
+    font-size:14px;
+    font-weight:600;
+    color:rgba(247,243,236,0.65);
+    transition:all 0.2s;
+  }
+  .tab.active, .tab:hover{
+    border-color:var(--gold);
+    color:var(--gold);
+    background:rgba(244,183,63,0.08);
+  }
+
+  .menu-grid{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:0;
+    border-top:1px solid var(--line);
+  }
+  .menu-item{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    gap:16px;
+    padding:22px 4px;
+    border-bottom:1px solid var(--line);
+  }
+  .menu-item:nth-child(odd){padding-right:32px; border-right:1px solid var(--line);}
+  .menu-item:nth-child(even){padding-left:32px;}
+  .item-name{
+    font-size:18px;
+    font-weight:700;
+    color:var(--paper);
+  }
+  .item-tag{
+    font-size:12px;
+    font-weight:500;
+    color:rgba(247,243,236,0.5);
+    margin-top:4px;
+  }
+  .item-price{
+    font-family:'JetBrains Mono', monospace;
+    font-size:17px;
+    color:var(--gold);
+    font-weight:700;
+    white-space:nowrap;
+  }
+  .veg-dot{
+    display:inline-block;
+    width:8px; height:8px;
+    border-radius:2px;
+    margin-right:8px;
+    vertical-align:middle;
+  }
+  .veg{background:#5C9F4A;}
+  .nonveg{background:var(--chili);}
+
+  @media (max-width:760px){
+    .menu-grid{grid-template-columns:1fr;}
+    .menu-item:nth-child(odd){padding-right:4px; border-right:none;}
+    .menu-item:nth-child(even){padding-left:4px;}
+  }
+
+  /* ===== GALLERY / SIGNATURE ===== */
+  .signature{
+    background:var(--bun);
+    overflow:hidden;
+  }
+  .sig-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:2px;
+  }
+  .sig-card{
+    aspect-ratio:1;
+    position:relative;
+    overflow:hidden;
+    background:
+      radial-gradient(circle at 30% 20%, rgba(244,183,63,0.08), transparent 50%),
+      var(--bun-light);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .sig-illustration{
+    position:relative;
+    transition:transform 0.5s cubic-bezier(.2,.8,.2,1);
+  }
+  .sig-card:hover .sig-illustration{transform:scale(1.06) rotate(-2deg);}
+  .sig-label{
+    position:absolute;
+    bottom:0; left:0; right:0;
+    padding:20px;
+    background:linear-gradient(to top, rgba(26,20,16,0.85), transparent);
+    font-family:'JetBrains Mono', monospace;
+    font-size:13px;
+    color:var(--paper);
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+  }
+
+  /* Burger illustration */
+  .burger-illo{width:170px;}
+  .burger-illo > div{border-radius:50% / 40%; height:26px; margin-bottom:-6px; box-shadow:0 4px 10px rgba(0,0,0,0.25);}
+  .bun-top{background:linear-gradient(160deg, var(--gold), #C9821F); height:46px; border-radius:50% 50% 10% 10% / 70% 70% 10% 10%;}
+  .lettuce{background:#5C9F4A; height:16px; border-radius:6px; transform:scaleX(1.04);}
+  .patty{background:linear-gradient(160deg, #6B3A1F, #4A2614); height:24px; border-radius:8px;}
+  .cheese{background:#F4C94A; height:14px; border-radius:3px; transform:scaleX(1.08) skewX(-2deg);}
+  .bun-bottom{background:linear-gradient(160deg, #E8B86A, #C9821F); height:22px; border-radius:10% 10% 50% 50% / 10% 10% 60% 60%;}
+
+  /* Pizza illustration */
+  .pizza-illo{width:160px; height:160px; display:flex; align-items:center; justify-content:center;}
+  .pizza-slice{
+    width:140px; height:140px;
+    background:linear-gradient(135deg, var(--gold), #C9821F);
+    border-radius:50%;
+    position:relative;
+    box-shadow:0 8px 20px rgba(0,0,0,0.3);
+  }
+  .pizza-slice::before{
+    content:'';
+    position:absolute; inset:10px;
+    background:repeating-conic-gradient(from 0deg, var(--chili) 0deg 30deg, #D9491F 30deg 60deg);
+    border-radius:50%;
+  }
+  .topping{
+    position:absolute;
+    width:14px; height:14px;
+    background:#5C9F4A;
+    border-radius:50%;
+    z-index:2;
+  }
+  .t1{top:25%; left:30%;} .t2{top:60%; left:55%;} .t3{top:35%; left:65%;} .t4{top:65%; left:25%;}
+
+  /* Waffle illustration */
+  .waffle-illo{width:150px; height:150px; position:relative;}
+  .waffle-grid{
+    width:100%; height:100%;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    grid-template-rows:repeat(3,1fr);
+    gap:6px;
+    background:#C9821F;
+    border-radius:10px;
+    padding:6px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.25);
+  }
+  .waffle-grid span{background:#E8B86A; border-radius:4px;}
+  .drizzle{
+    position:absolute; inset:0;
+    background:
+      radial-gradient(circle at 20% 30%, rgba(61,43,31,0.5) 0 6px, transparent 7px),
+      radial-gradient(circle at 60% 20%, rgba(61,43,31,0.5) 0 5px, transparent 6px),
+      radial-gradient(circle at 75% 60%, rgba(61,43,31,0.5) 0 7px, transparent 8px),
+      radial-gradient(circle at 40% 75%, rgba(61,43,31,0.5) 0 5px, transparent 6px);
+  }
+
+  /* ===== REVIEWS ===== */
+  .reviews{background:var(--paper); color:var(--ink);}
+  .reviews .eyebrow{color:var(--chili);}
+  .reviews .eyebrow::before{background:var(--gold);}
+  .reviews .section-title{color:var(--ink);}
+  .review-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:24px;
+  }
+  .review-card{
+    background:var(--white);
+    border-radius:6px;
+    padding:28px;
+    box-shadow:0 4px 18px -6px rgba(26,20,16,0.1);
+    border:1px solid rgba(26,20,16,0.06);
+  }
+  .stars{color:var(--chili); font-size:14px; letter-spacing:2px; margin-bottom:14px;}
+  .review-card p{
+    font-size:15px;
+    line-height:1.6;
+    color:rgba(26,20,16,0.78);
+    margin-bottom:18px;
+  }
+  .review-name{
+    font-size:13px;
+    font-weight:700;
+    color:var(--ink);
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .review-name::before{
+    content:'';
+    width:28px; height:28px;
+    border-radius:50%;
+    background:var(--gold);
+  }
+
+  @media (max-width:900px){
+    .review-grid{grid-template-columns:1fr;}
+    .about-grid{grid-template-columns:1fr; gap:40px;}
+    .sig-grid{grid-template-columns:repeat(2,1fr);}
+  }
+
+  /* ===== VISIT / MAP ===== */
+  .visit{background:var(--ink);}
+  .visit-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:48px;
+  }
+  .info-row{
+    display:flex;
+    gap:18px;
+    padding:24px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .info-row:first-child{padding-top:0;}
+  .info-icon{
+    width:44px; height:44px;
+    border-radius:10px;
+    background:rgba(244,183,63,0.1);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+    color:var(--gold);
+    font-size:18px;
+  }
+  .info-label{font-size:13px; color:rgba(247,243,236,0.5); margin-bottom:4px; text-transform:uppercase; letter-spacing:0.05em;}
+  .info-value{font-size:17px; font-weight:600;}
+  .info-value a:hover{color:var(--gold);}
+
+  .map-frame{
+    border-radius:12px;
+    overflow:hidden;
+    border:1px solid var(--line);
+    min-height:340px;
+    background:var(--bun);
+  }
+  .map-frame iframe{width:100%; height:100%; min-height:340px; border:0; filter:invert(0.92) hue-rotate(180deg) contrast(0.9);}
+
+  @media (max-width:900px){
+    .visit-grid{grid-template-columns:1fr;}
+  }
+
+  /* ===== FOOTER CTA ===== */
+  .cta-section{
+    background:var(--chili);
+    color:var(--ink);
+    text-align:center;
+    padding:100px 24px;
+  }
+  .cta-section .display{
+    font-size:clamp(36px, 7vw, 80px);
+    color:var(--ink);
+    margin-bottom:32px;
+  }
+  .cta-section .btn-primary{
+    background:var(--ink);
+    color:var(--paper);
+  }
+  .cta-section .btn-primary:hover{background:var(--bun); color:var(--gold);}
+
+  footer{
+    background:var(--ink);
+    padding:48px 24px 32px;
+    border-top:1px solid var(--line);
+  }
+  .footer-grid{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:20px;
+    font-size:13px;
+    color:rgba(247,243,236,0.5);
+  }
+  .footer-links{display:flex; gap:24px;}
+  .footer-links a:hover{color:var(--gold);}
+
+  /* fade-in on scroll */
+  .reveal{
+    opacity:0;
+    transform:translateY(24px);
+    transition:opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.in{opacity:1; transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="logo"><span class="dot"></span>The Fried Story</div>
+    <div class="navlinks">
+      <a href="#menu">Menu</a>
+      <a href="#about">About</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#visit">Visit</a>
+    </div>
+    <a class="nav-cta" href="mailto:manidevuluri7@gmail.com">Email to Order</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="sizzle-bg"></div>
+  <div class="grain" aria-hidden="true">
+    <svg xmlns="http://www.w3.org/2000/svg"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#n)" opacity="0.05"/></svg>
+  </div>
+  <div class="heat-line"></div>
+  <div class="hero-content">
+    <span class="eyebrow">Gannavaram · Open Today</span>
+    <h1 class="display">CRISPY ON<br>THE OUTSIDE.<br><span class="accent">HONEST</span> INSIDE.</h1>
+    <div class="hero-sub">
+      <p class="hero-tagline">Fried chicken, stacked burgers, hot waffles and loaded pizzas — made fresh near Saint John's School. No shortcuts, no soggy fries.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="mailto:manidevuluri7@gmail.com">✉️ Order: manidevuluri7@gmail.com</a>
+        <a class="btn btn-ghost" href="#menu">See the menu</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">4.5★</div>
+        <div class="stat-label">Google rating from local regulars</div>
+      </div>
+      <div>
+        <div class="stat-num">700+</div>
+        <div class="stat-label">Orders rated across delivery apps</div>
+      </div>
+      <div>
+        <div class="stat-num">11AM</div>
+        <div class="stat-label">Open daily, kitchen fires up early</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker-wrap">
+  <div class="ticker">
+    <span>Fried Chicken Burgers</span>
+    <span>Belgian Waffles</span>
+    <span>Wood-fired Style Pizza</span>
+    <span>Loaded Wraps</span>
+    <span>Garlic Bread</span>
+    <span>Thick Shakes</span>
+    <span>Fried Chicken Burgers</span>
+    <span>Belgian Waffles</span>
+    <span>Wood-fired Style Pizza</span>
+    <span>Loaded Wraps</span>
+    <span>Garlic Bread</span>
+    <span>Thick Shakes</span>
+  </div>
+</div>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <span class="eyebrow">The Story</span>
+        <h2 class="section-title">A snack corner<br>that grew up.</h2>
+        <p>The Fried Story started the way most good food places do — a small kitchen, a short menu, and a habit of getting the basics right.</p>
+        <p>It's grown into one of Gannavaram's go-to stops near Saint John's School: a casual, no-fuss spot for a quick burger between errands, a waffle after a movie, or a pizza ordered in for the whole family. Regulars come back for the same reason every time — the food doesn't taste like it was made to be fast. It just happens to be fast.</p>
+        <p>Hygiene is taken seriously, the staff remembers regular orders, and the kitchen doesn't sit on tickets — even on a busy Friday night.</p>
+      </div>
+      <div class="receipt reveal">
+        <div class="receipt-title">Today's Ticket</div>
+        <div class="receipt-row"><span>Status</span><span>Open Now</span></div>
+        <div class="receipt-row"><span>Hours (Mon–Sat)</span><span>11:00 – 22:00</span></div>
+        <div class="receipt-row"><span>Hours (Sunday)</span><span>16:00 – 22:00</span></div>
+        <div class="receipt-row"><span>Dine-in</span><span>Yes</span></div>
+        <div class="receipt-row"><span>Takeaway</span><span>Yes</span></div>
+        <div class="receipt-row"><span>Delivery</span><span>Swiggy / Zomato</span></div>
+        <div class="receipt-row"><span>Avg. cost for two</span><span>₹300 – 500</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="menu-section" id="menu">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow">The Menu</span>
+        <h2 class="section-title">Pick your<br>fight tonight.</h2>
+      </div>
+      <p class="section-note">A short list of crowd favorites. Full menu with all sizes is on Swiggy & Zomato — these are the ones people order twice.</p>
+    </div>
+
+    <div class="menu-tabs">
+      <div class="tab active">Burgers</div>
+      <div class="tab">Pizza</div>
+      <div class="tab">Waffles & Shakes</div>
+      <div class="tab">Wraps & Snacks</div>
+    </div>
+
+    <div class="menu-grid reveal">
+      <div class="menu-item">
+        <div><span class="veg-dot nonveg"></span><span class="item-name">Crunchy Chicken Burger</span><div class="item-tag">Fried chicken, onion rings, chilli mayo</div></div>
+        <div class="item-price">₹179</div>
+      </div>
+      <div class="menu-item">
+        <div><span class="veg-dot veg"></span><span class="item-name">Crispy Paneer Burger</span><div class="item-tag">Spiced paneer patty, jalapeño, chilli sauce</div></div>
+        <div class="item-price">₹149</div>
+      </div>
+      <div class="menu-item">
+        <div><span class="veg-dot nonveg"></span><span class="item-name">Tandoori Chicken Pizza</span><div class="item-tag">9" · herb chicken, tandoori drizzle</div></div>
+        <div class="item-price">₹249</div>
+      </div>
+      <div class="menu-item">
+        <div><span class="veg-dot veg"></span><span class="item-name">Classic Veg Pizza</span><div class="item-tag">Capsicum, onion, olives, corn</div></div>
+        <div class="item-price">₹209</div>
+      </div>
+      <div class="menu-item">
+        <div><span class="veg-dot nonveg"></span><span class="item-name">BBQ Chicken Waffle</span><div class="item-tag">Belgian waffle, herb fried chicken, BBQ sauce</div></div>
+        <div class="item-price">₹229</div>
+      </div>
+      <div class="menu-item">
+        <div><span class="veg-dot veg"></span><span class="item-name">Nutella Waffle</span><div class="item-tag">Warm waffle, Nutella, vanilla scoop</div></div>
+        <div class="item-price">₹159</div>
+      </div>
+      <div class="menu-item">
+        <div><span class="veg-dot nonveg"></span><span class="item-name">Crispy Chicken Wrap</span><div class="item-tag">Lettuce, jalapeño, chilli mint mayo</div></div>
+        <div class="item-price">₹139</div>
+      </div>
+      <div class="menu-item">
+        <div><span class="veg-dot veg"></span><span class="item-name">Cheese Garlic Bread</span><div class="item-tag">Double layered cheese, herb butter</div></div>
+        <div class="item-price">₹129</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="signature">
+  <div class="sig-grid">
+    <div class="sig-card reveal">
+      <div class="sig-illustration burger-illo" aria-hidden="true">
+        <div class="bun-top"></div>
+        <div class="lettuce"></div>
+        <div class="patty"></div>
+        <div class="cheese"></div>
+        <div class="bun-bottom"></div>
+      </div>
+      <div class="sig-label">Fried Chicken Burger · ₹179</div>
+    </div>
+    <div class="sig-card reveal">
+      <div class="sig-illustration pizza-illo" aria-hidden="true">
+        <div class="pizza-slice">
+          <span class="topping t1"></span><span class="topping t2"></span><span class="topping t3"></span><span class="topping t4"></span>
+        </div>
+      </div>
+      <div class="sig-label">Tandoori Chicken Pizza · ₹249</div>
+    </div>
+    <div class="sig-card reveal">
+      <div class="sig-illustration waffle-illo" aria-hidden="true">
+        <div class="waffle-grid">
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <div class="drizzle"></div>
+      </div>
+      <div class="sig-label">BBQ Chicken Waffle · ₹229</div>
+    </div>
+  </div>
+</section>
+
+<section class="reviews" id="reviews">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow">From The Regulars</span>
+        <h2 class="section-title">What Gannavaram<br>is saying.</h2>
+      </div>
+      <p class="section-note">Pulled from real Google reviews — unedited, just trimmed for length.</p>
+    </div>
+    <div class="review-grid">
+      <div class="review-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>"Fried Story is a cozy snack corner that serves delicious fast food at reasonable prices. The burgers are juicy, pizzas well made, and fries crispy. Waffles and chicken nuggets are must-try items."</p>
+        <div class="review-name">Local Guide, Google</div>
+      </div>
+      <div class="review-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>"The place maintains good hygiene and the service is friendly and fast. Ideal for a casual evening with friends or a small family outing."</p>
+        <div class="review-name">Google Review</div>
+      </div>
+      <div class="review-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>"Simply loved it… perfect place to have a nice conversation with your loved ones. Quality and quantity — must visit."</p>
+        <div class="review-name">Google Review</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="visit" id="visit">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow">Find Us</span>
+        <h2 class="section-title">Near Saint<br>John's School.</h2>
+      </div>
+    </div>
+    <div class="visit-grid">
+      <div class="reveal">
+        <div class="info-row">
+          <div class="info-icon">📍</div>
+          <div>
+            <div class="info-label">Address</div>
+            <div class="info-value">Door 1-109/1, Sri Nagar Colony, Davajigudem, near Saint John's School, Gannavaram, Vijayawada – 521101</div>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon">✉️</div>
+          <div>
+            <div class="info-label">Email</div>
+            <div class="info-value"><a href="mailto:manidevuluri7@gmail.com">manidevuluri7@gmail.com</a></div>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon">🕒</div>
+          <div>
+            <div class="info-label">Hours</div>
+            <div class="info-value">Mon–Sat: 11:00 AM – 10:00 PM<br>Sunday: 4:00 PM – 10:00 PM</div>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon">🛵</div>
+          <div>
+            <div class="info-label">Order Delivery</div>
+            <div class="info-value">Available on Swiggy & Zomato</div>
+          </div>
+        </div>
+      </div>
+      <div class="map-frame reveal">
+        <iframe
+          src="https://maps.google.com/maps?q=16.541583,80.808670&z=16&output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="The Fried Story location map">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="wrap">
+    <h2 class="display">HUNGRY YET?</h2>
+    <a class="btn btn-primary" href="mailto:manidevuluri7@gmail.com">✉️ Email & Order Now</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-grid">
+    <div>© 2026 The Fried Story, Gannavaram. All rights reserved.</div>
+    <div class="footer-links">
+      <a href="mailto:manidevuluri7@gmail.com">Email</a>
+      <a href="#menu">Menu</a>
+      <a href="#visit">Directions</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Reveal on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Menu tabs (visual only - all items shown together, tabs are illustrative wayfinding)
+  document.querySelectorAll('.tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+    });
+  });
+</script>
+
+</body>
+</html>
